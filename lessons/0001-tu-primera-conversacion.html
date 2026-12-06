@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lección 1 — Tu primera conversación · Spanish A2</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1b1a17;--muted:#6b675e;--line:#dcd7cc;--card:#fff;
+  --accent:#1f5c3f;--soft:#e6efe9;--warn:#a8402a}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eceae4;--muted:#a29d92;
+  --line:#33312c;--card:#1e1d1a;--accent:#7fc3a0;--soft:#22302a;--warn:#e08b78}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;
+  font:17px/1.6 ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif}
+.wrap{max-width:40rem;margin:0 auto;padding:3rem 1.4rem 5rem}
+.eyebrow{font:600 .7rem/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted)}
+h1{font:600 1.9rem/1.15 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;
+  margin:.6rem 0 .3rem}
+.dek{color:var(--muted);margin:0 0 2rem;font-size:1rem}
+h2{font:600 1.05rem/1.2 ui-sans-serif,system-ui,sans-serif;margin:2.6rem 0 .6rem;
+  letter-spacing:-.01em}
+h2 .n{color:var(--accent);margin-right:.4rem}
+p{margin:.7rem 0}
+.lede{font-size:1.06rem}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.95rem}
+th{font:600 .72rem/1 ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--muted);text-align:left;padding:.5rem .6rem;
+  border-bottom:1px solid var(--line)}
+td{padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+td.cue{color:var(--muted);width:32%}
+.es{font-weight:600}
+body.hide .es{filter:blur(6px);cursor:pointer;user-select:none}
+body.hide .es:hover{filter:blur(3px)}
+body.hide .es.open{filter:none}
+.bar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:1rem 0 .5rem}
+button{font:inherit;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.88rem;
+  cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);
+  border-radius:.45rem;padding:.45rem .8rem}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem .9rem;margin:1.2rem 0;
+  color:var(--fg);font-size:.95rem}
+.note b{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.9rem}
+blockquote{margin:1.2rem 0;padding:.2rem 0 .2rem 1rem;border-left:2px solid var(--line);
+  color:var(--muted);font-style:italic}
+ul{padding-left:1.2rem}
+li{margin:.35rem 0}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);
+  font-size:.85rem;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none}
+@media print{body{background:#fff}button,.bar{display:none}body.hide .es{filter:none}}
+</style>
+</head>
+<body class="hide">
+<div class="wrap">
+  <p class="eyebrow">Lección 1 · Spanish A2</p>
+  <h1>Tu primera conversación</h1>
+  <p class="dek">The first 60 seconds with a stranger — the only part of A2 that
+  decides whether the conversation continues.</p>
+
+  <p class="lede">A2 is not fluency. The CEFR defines it as handling “very short
+  social exchanges, even though I can't usually understand enough to keep the
+  conversation going myself.” Read that closely: the level <em>expects</em> you
+  to miss things. What separates a learner who gets talked to from one who
+  doesn't is not vocabulary — it's a script for opening, and a kit for repairing.</p>
+
+  <h2><span class="n">1</span>The sixty-second script</h2>
+  <p>Six lines. Present tense only, so there is nothing to get wrong. Click any
+  blurred line to check yourself — the blur is your recall prompt.</p>
+
+  <div class="bar">
+    <button id="toggle" class="on">Spanish hidden</button>
+    <button id="reset">re-blur all</button>
+    <span style="color:var(--muted);font-size:.82rem">say the line out loud <em>before</em> revealing</span>
+  </div>
+
+  <table>
+    <thead><tr><th>Cue</th><th>Español</th></tr></thead>
+    <tbody>
+      <tr><td class="cue">your name</td><td class="es">Me llamo Pavel.</td></tr>
+      <tr><td class="cue">where you're from</td><td class="es">Soy de Rumanía.</td></tr>
+      <tr><td class="cue">where you live</td><td class="es">Vivo en Bucarest.</td></tr>
+      <tr><td class="cue">what you're doing</td><td class="es">Estoy aprendiendo español.</td></tr>
+      <tr><td class="cue">how well you speak</td><td class="es">Hablo un poco de español.</td></tr>
+      <tr><td class="cue">hand it back to them</td><td class="es">¿Y tú? ¿De dónde eres?</td></tr>
+    </tbody>
+  </table>
+
+  <p>That last line is the one learners skip, and it is the one that matters most:
+  a question back turns an interrogation into a conversation. The other person
+  does the talking; you get listening practice at native speed for free.</p>
+
+  <h2><span class="n">2</span>The repair kit</h2>
+  <p>Use these the moment comprehension fails. Never nod and hope — a local will
+  keep going, and you'll lose the thread permanently.</p>
+  <ul>
+    <li class="es">¿Puedes hablar más despacio, por favor?</li>
+    <li class="es">No entiendo. ¿Puedes repetir?</li>
+    <li class="es">¿Cómo se dice “market” en español?</li>
+    <li class="es">¿Qué significa “empalagoso”?</li>
+    <li class="es">Un momento, no sé la palabra.</li>
+  </ul>
+  <div class="note"><b>Two questions that look alike</b><br>
+  <span class="mono">¿Cómo se dice X en español?</span> — you have the concept,
+  you want the word. <span class="mono">¿Qué significa X?</span> — you have the
+  word, you want the concept. Mixing them up is the most common A2 stall.</div>
+
+  <h2><span class="n">3</span>tú or usted</h2>
+  <table>
+    <thead><tr><th></th><th>who</th><th>verb</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">tú</td><td>people your age, casual, anyone who tutear'd you first</td><td class="es">puedes · eres · hablas</td></tr>
+      <tr><td class="mono">usted</td><td>older strangers, officials, shopkeepers who used it</td><td class="es">puede · es · habla</td></tr>
+    </tbody>
+  </table>
+  <p>Nobody is insulted by a learner picking the wrong one once. Freezing because
+  you are choosing between them is worse than either choice.</p>
+
+  <h2><span class="n">4</span>What Romanian already gives you</h2>
+  <ul>
+    <li><b>Five clean vowels</b>, /a e i o u/, none reduced — your vowels already
+    fit. This is the single biggest head start you have.</li>
+    <li><b>⟨h⟩ is always silent.</b> <i>Hablo</i> starts with the vowel.</li>
+    <li><b>⟨b⟩ and ⟨v⟩ are the same sound.</b> <i>Vivo</i> and <i>bebo</i> start alike.</li>
+    <li><b>One contrast to practise:</b> <i>caro</i> (expensive, single tap) vs
+    <i>carro</i> (car, trilled). Romanian <i>r</i> is the trill; the tap is the
+    new sound.</li>
+  </ul>
+
+  <h2><span class="n">5</span>Do this now</h2>
+  <p>Not later. Three reps, out loud, standing up:</p>
+  <ul>
+    <li>Say the six-line script twice with the Spanish visible.</li>
+    <li>Say it once with the Spanish hidden. Where you stall is exactly what goes
+    into the deck.</li>
+    <li>Then open <a href="../quiz.html">the quiz</a> and take it cold.</li>
+  </ul>
+
+  <blockquote>Primary source for this lesson: the A2 row of the CEFR
+  self-assessment grid (Council of Europe, 2001, p. 26). Read the Speaking column
+  once — it is the target you're aiming at, in the institution's own words.</blockquote>
+
+  <p style="font-size:.92rem;color:var(--muted)">Grammar scope for this lesson is
+  the A1–A2 inventory of the Instituto Cervantes Plan Curricular:
+  <span class="mono">presente 9.1.1</span>, <span class="mono">gerundio 9.4.1</span>,
+  <span class="mono">imperativo 9.3</span>, <span class="mono">formas de
+  tratamiento 7.3</span>.</p>
+
+  <footer>
+    <a href="../index.html">study pack</a> ·
+    <a href="../flashcards.html">flashcards</a> ·
+    <a href="../quiz.html">quiz</a> ·
+    <a href="../worksheet.html">worksheet</a> ·
+    <a href="../cheatsheet.html">cheatsheet</a><br>
+    Stuck on anything here? Ask me in the chat — I'm your teacher for this, and a
+    follow-up question is faster than another video.
+  </footer>
+</div>
+<script>
+const body = document.body, btn = document.getElementById('toggle');
+btn.addEventListener('click', () => {
+  body.classList.toggle('hide');
+  const hidden = body.classList.contains('hide');
+  btn.classList.toggle('on', hidden);
+  btn.textContent = hidden ? 'Spanish hidden' : 'Spanish visible';
+});
+document.getElementById('reset').addEventListener('click', () => {
+  document.querySelectorAll('.es.open').forEach(e => e.classList.remove('open'));
+});
+document.querySelectorAll('.es').forEach(el => el.addEventListener('click', () => {
+  if (body.classList.contains('hide')) el.classList.add('open');
+}));
+</script>
+</body>
+</html>

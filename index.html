@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Spanish A2 — talking with locals</title>
+<style>
+:root{
+  --bg:#fbfaf7;--fg:#1b1a17;--muted:#6b675e;--line:#dcd7cc;--card:#fff;
+  --accent:#1f5c3f;--soft:#e6efe9;--bad:#a8402a;--ok:#1f5c3f;--radius:.8rem;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#141412;--fg:#eceae4;--muted:#a29d92;--line:#33312c;--card:#1c1b18;
+  --accent:#7fc3a0;--soft:#1f2b25;--bad:#e08b78;--ok:#7fc3a0;}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 ui-serif,Georgia,"Times New Roman",serif;
+  padding-bottom:calc(64px + env(safe-area-inset-bottom));min-height:100vh}
+h1,h2,h3,.ui{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:1.3rem;letter-spacing:-.02em;margin:0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:.9rem 1rem .7rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.top .goal{font-size:.78rem;color:var(--muted);margin-top:.15rem}
+.streak{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.75rem;color:var(--muted);
+  border:1px solid var(--line);border-radius:99px;padding:.2rem .6rem;white-space:nowrap}
+main{padding:1.2rem 1rem 2rem;max-width:44rem;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);
+  border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--muted);font:500 .7rem/1 ui-sans-serif,system-ui,sans-serif;
+  padding:.75rem .2rem .8rem;cursor:pointer;display:flex;flex-direction:column;gap:.25rem;align-items:center}
+nav button.active{color:var(--accent)}
+nav button span{font-size:1.05rem;line-height:1}
+.btn{font:inherit;font-family:ui-sans-serif,system-ui,sans-serif;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:.6rem;
+  padding:.7rem 1rem;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.btn.ghost{background:none;border:0;color:var(--muted);text-decoration:underline;min-height:0;padding:.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem}
+.grid{display:grid;gap:.7rem}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1rem 0}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.7rem}
+.kpi b{display:block;font:600 1.4rem/1.1 ui-sans-serif,system-ui,sans-serif}
+.kpi span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.cardface{background:var(--card);border:1px solid var(--line);border-radius:1rem;min-height:15rem;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:1.6rem 1.2rem;cursor:pointer;user-select:none}
+.cardface .front{font-size:1.2rem}
+.cardface .back{font-size:1.05rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);width:100%}
+.hint{font-size:.75rem;color:var(--muted);margin-top:.9rem}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.7rem}
+.opt{display:block;width:100%;text-align:left;margin:.45rem 0;padding:.85rem .9rem;
+  border:1px solid var(--line);border-radius:.6rem;background:transparent;color:var(--fg);
+  font:inherit;min-height:44px}
+.opt.right{border-color:var(--ok);background:var(--soft)}
+.opt.wrong{border-color:var(--bad);text-decoration:line-through}
+.why{font-size:.9rem;color:var(--muted);margin-top:.7rem;padding-left:.7rem;border-left:2px solid var(--line)}
+textarea{width:100%;min-height:6rem;font:inherit;padding:.7rem;border:1px solid var(--line);
+  border-radius:.6rem;background:var(--card);color:var(--fg)}
+.pill{display:inline-block;font:500 .7rem/1 ui-sans-serif,system-ui,sans-serif;color:var(--muted);
+  border:1px solid var(--line);border-radius:99px;padding:.25rem .55rem;margin-right:.3rem}
+ol.lessons{list-style:none;padding:0;margin:0}
+ol.lessons li{border-bottom:1px solid var(--line)}
+ol.lessons a{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.9rem .2rem;color:var(--fg);text-decoration:none}
+ol.lessons a:hover{color:var(--accent)}
+ol.lessons .n{color:var(--muted);font:500 .75rem/1 ui-sans-serif,system-ui,sans-serif}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:.4rem .3rem;border-bottom:1px solid var(--line);text-align:left}
+.hidden{display:none}
+@media (min-width:720px){nav{position:sticky;bottom:auto;top:auto;border-top:0;
+  border-bottom:1px solid var(--line);max-width:44rem;margin:0 auto;background:var(--bg)}
+  body{padding-bottom:3rem}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Spanish A2 — talking with locals</h1>
+    <div class="goal">Handle the first 60 seconds of a real conversation in Spanish: introduce yourself, keep the other person talking, and repair what you miss. Then build to full A2 over ~4-6 months.</div>
+  </div>
+  <div class="streak" id="streak">—</div>
+</div>
+
+<nav>
+  <button data-tab="today" class="active"><span>◎</span>Hoy</button>
+  <button data-tab="cards"><span>▤</span>Tarjetas</button>
+  <button data-tab="quiz"><span>✓</span>Prueba</button>
+  <button data-tab="lessons"><span>≡</span>Lecciones</button>
+  <button data-tab="more"><span>⋯</span>Más</button>
+</nav>
+
+<main id="view"></main>
+
+<script>
+const DATA = {"title": "Spanish A2 — talking with locals", "goal": "Handle the first 60 seconds of a real conversation in Spanish: introduce yourself, keep the other person talking, and repair what you miss. Then build to full A2 over ~4-6 months.", "cards": [{"id": "1-0", "deck": "L1", "front": "How do you introduce yourself in two sentences?", "back": "Me llamo Pavel. Soy de Rumanía, pero vivo en Bucarest.", "source": "presente de indicativo: llamarse, ser, vivir — Cervantes, Plan curricular, Gramática A1-A2 9.1.1"}, {"id": "1-1", "deck": "L1", "front": "“I'm learning Spanish” — which verb pattern?", "back": "Estoy aprendiendo español. (estar + gerundio, used for what's happening now)", "source": "Cervantes, Plan curricular, Gramática A1-A2 9.4.1 (gerundio)"}, {"id": "1-2", "deck": "L1", "front": "“I speak a little Spanish.”", "back": "Hablo un poco de español.", "source": "presente, hablar + un poco de — Cervantes, Plan curricular, Gramática A1-A2 9.1.1"}, {"id": "1-3", "deck": "L1", "front": "You didn't catch it. Ask them to slow down.", "back": "¿Puedes hablar más despacio, por favor?", "source": "imperativo afirmativo 2.ª pers. sing. — Cervantes, Plan curricular, Gramática A1-A2 9.3"}, {"id": "1-4", "deck": "L1", "front": "You understood nothing. Say so and ask for a repeat.", "back": "No entiendo. ¿Puedes repetir?", "source": "negación + imperativo — Cervantes, Plan curricular, Gramática A1-A2 9.3, 13"}, {"id": "1-5", "deck": "L1", "front": "You don't know a word. Ask for it.", "back": "¿Cómo se dice “market” en español?", "source": "CEFR self-assessment grid, CoE 2001, p.26 (asking and answering simple questions)"}, {"id": "1-6", "deck": "L1", "front": "You heard a word but not its meaning. Ask.", "back": "¿Qué significa “empalagoso”?", "source": "CEFR self-assessment grid, CoE 2001, p.26 A2 spoken interaction"}, {"id": "1-7", "deck": "L1", "front": "Hand the conversation back to them.", "back": "¿Y tú? ¿De dónde eres?", "source": "interrogativas + ser de — Cervantes, Plan curricular, Gramática A1-A2 13.1"}, {"id": "1-8", "deck": "L1", "front": "tú or usted — which form of “you” gets which verb?", "back": "tú → puedes / eres; usted → puede / es. Default to tú with people your age; usted with older or official.", "source": "Cervantes, Plan curricular, Gramática A1-A2 7.3 (formas de tratamiento)"}], "quiz": [{"id": "1-q0", "deck": "L1", "q": "Someone is talking too fast. What do you say?", "type": "mcq", "why": "“Más despacio” is the request to slow down; the others ask about meaning or origin.", "source": "Cervantes, Plan curricular, Gramática A1-A2 9.3", "options": ["¿Puedes hablar más despacio?", "¿Cómo se dice despacio?", "¿Qué significa despacio?", "¿De dónde eres, despacio?"], "answer": 0}, {"id": "1-q1", "deck": "L1", "q": "You didn't understand the word “empalagoso”. Which question gets the meaning?", "type": "mcq", "why": "“¿Qué significa…?” asks what it means. “¿Cómo se dice…?” asks for the Spanish word for an English one — a different question.", "source": "CEFR self-assessment grid, CoE 2001, p.26 A2 spoken interaction", "options": ["¿Cómo se dice empalagoso?", "¿Puedes repetir empalagoso?", "¿Dónde está empalagoso?", "¿Qué significa empalagoso?"], "answer": 3}, {"id": "1-q2", "deck": "L1", "q": "You're buying bread from a woman in her seventies. Which is right?", "type": "mcq", "why": "usted → puede. “Puedes” is tú (too familiar for some older strangers), “puedo” means “can I”, “pueden” is plural.", "source": "Cervantes, Plan curricular, Gramática A1-A2 7.3, 9.1.1", "options": ["¿Puedo repetir, por favor?", "¿Pueden repetir, por favor?", "¿Puede repetir, por favor?", "¿Puedes repetir, por favor?"], "answer": 2}, {"id": "1-q3", "deck": "L1", "q": "“I'm learning Spanish” — which is correct?", "type": "mcq", "why": "estar + gerundio for ongoing action; ser marks identity, not state.", "source": "Cervantes, Plan curricular, Gramática A1-A2 9.4.1", "options": ["Tengo aprendiendo español.", "Estoy aprendiendo español.", "Soy aprendiendo español.", "Estoy aprender español."], "answer": 1}, {"id": "1-q4", "deck": "L1", "q": "Say your whole introduction, from memory: name, where you're from, where you live.", "type": "short", "why": "Three present-tense verbs, no conjugation risk: llamarse, ser, vivir.", "source": "Cervantes, Plan curricular, Gramática A1-A2 9.1.1", "answer": "Me llamo Pavel. Soy de Rumanía, pero vivo en Bucarest.", "accept": ["me llamo pavel soy de rumania pero vivo en bucarest", "me llamo pavel soy rumano y vivo en bucarest"]}, {"id": "1-q5", "deck": "L1", "q": "Write the two phrases that keep a conversation alive when you understand nothing.", "type": "short", "why": "Admitting the gap and asking for a repair beats nodding — that's how A2 conversations survive.", "source": "CEFR self-assessment grid, CoE 2001, p.26 A2: “can handle very short social exchanges, even though I can't usually understand enough to keep the conversation going myself”", "answer": "No entiendo. ¿Puedes repetir?", "accept": ["no entiendo puedes repetir", "no entiendo puedes hablar mas despacio"]}], "lessons": [{"n": 1, "deck": "L1", "title": "Tu primera conversación", "file": "lessons/0001-tu-primera-conversacion.html"}]};
+const KEY = 'es:course:v1';
+const DAY = 86400000;
+const today = () => new Date().toISOString().slice(0,10);
+const addDays = (n) => { const d = new Date(); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+
+function blank(){ return {cards:{}, quiz:[], misses:[], days:[]}; }
+let S = (() => { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)||'{}')); }
+  catch(e){ return blank(); } })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+function normTxt(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^\w\s]/g,' ').replace(/\s+/g,' ').trim(); }
+const IVL = [0,1,3,7,16,35,60];
+const due = () => DATA.cards.filter(c => { const r = S.cards[c.id]; return !r || !r.due || r.due <= today(); });
+const dueCount = () => due().length;
+function markDay(){ if (!S.days.includes(today())) { S.days.push(today()); save(); } }
+function streak(){
+  let n = 0; const d = new Date();
+  for(;;){ const k = d.toISOString().slice(0,10);
+    if (S.days.includes(k)) { n++; d.setDate(d.getDate()-1); } else break; }
+  if (n === 0 && S.days.includes(today())) n = 1;
+  return n;
+}
+function nextReview(){
+  const ds = Object.values(S.cards).map(r => r.due).filter(Boolean).sort();
+  return ds.length ? ds[0] : null;
+}
+const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const esc = (s) => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------------- views ---------------- */
+function vToday(){
+  const d = dueCount(), total = DATA.cards.length;
+  const seen = Object.keys(S.cards).length;
+  const lastQuiz = S.quiz[S.quiz.length-1];
+  const nr = nextReview();
+  const boxCounts = [0,0,0,0,0,0,0];
+  Object.values(S.cards).forEach(r => boxCounts[Math.min(6, r.box||0)]++);
+  const strong = boxCounts.slice(3).reduce((a,b)=>a+b,0);
+  let h = `
+  <div class="kpi">
+    <div><b>${d}</b><span>tarjetas hoy</span></div>
+    <div><b>${strong}</b><span>consolidadas</span></div>
+    <div><b>${streak()}</b><span>días seguidos</span></div>
+  </div>
+  <div class="card">
+    <h2 style="font-size:1rem;margin:0 0 .5rem">El plan de hoy — 10 minutos</h2>
+    <ol class="small" style="margin:.2rem 0 0 .2rem;padding-left:1.1rem;color:var(--muted)">
+      <li>Tarjetas: solo las que tocan (${d})</li>
+      <li>Prueba: una pasada, sin notas</li>
+      <li>Una lección nueva solo si la prueba fue ≥ 80%</li>
+    </ol>
+    <div style="display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap">
+      <button class="btn primary" onclick="go('cards')">${d ? 'Empezar tarjetas' : 'Todo al día'}</button>
+      <button class="btn" onclick="go('quiz')">Prueba</button>
+    </div>
+    ${lastQuiz ? `<p class="small muted" style="margin:.8rem 0 0">Última prueba: ${lastQuiz.right}/${lastQuiz.total} · ${lastQuiz.date}</p>` : ''}
+    ${nr ? `<p class="small muted" style="margin:.3rem 0 0">Próxima revisión programada: ${nr}</p>` : ''}
+  </div>
+  <div class="card" style="margin-top:.8rem">
+    <div class="small muted" style="display:flex;justify-content:space-between">
+      <span>Repaso espaciado — todas las tarjetas</span><span>${seen}/${total} vistas</span></div>
+    <div class="bar" style="margin-top:.5rem"><i style="width:${total?100*seen/total:0}%"></i></div>
+    <p class="small muted" style="margin:.7rem 0 0">La barra cuenta tarjetas <em>vistas</em>, no dominadas.
+    «Consolidadas» = caja 3 o superior: las has acertado tres veces espaciadas.</p>
+  </div>`;
+  return h;
+}
+
+let deck = {q: [], i: 0, flipped: false, filter: 'due'};
+function vCards(){
+  if (!deck.q.length && deck.filter === 'due') deck.q = due();
+  const total = DATA.cards.length;
+  const d = dueCount();
+  let h = `<div class="small muted" style="display:flex;justify-content:space-between;margin-bottom:.5rem">
+    <span>${deck.filter === 'due' ? d + ' pendientes' : total + ' en total'}</span>
+    <span>${streak()} ${streak() === 1 ? 'día' : 'días'} seguidos</span></div>
+    <div class="bar" style="margin-bottom:.8rem"><i style="width:${total ? 100*(total-d)/total : 0}%"></i></div>
+    <div class="cardface" id="face"></div>
+    <div class="rates hidden" id="rates">
+      <button class="btn" data-r="1">Otra vez</button>
+      <button class="btn primary" data-r="2">Bien</button>
+      <button class="btn" data-r="3">Fácil</button>
+    </div>
+    <div style="display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap">
+      <button class="btn" id="reveal">Ver respuesta</button>
+      <button class="btn ghost" id="flt">${deck.filter === 'due' ? 'ver todas' : 'solo pendientes'}</button>
+      <button class="btn ghost" id="rst">reiniciar</button>
+    </div>`;
+  return h;
+}
+function paintCard(){
+  const f = document.getElementById('face'); if (!f) return;
+  const c = deck.q[deck.i];
+  if (!c) {
+    f.innerHTML = `<div class="front">Nada pendiente hoy.</div>
+      <div class="hint">Vuelve mañana — el hueco es el método, no un fallo.</div>`;
+    document.getElementById('rates').classList.add('hidden');
+    document.getElementById('reveal').classList.add('hidden');
+    return;
+  }
+  f.innerHTML = `<div class="front">${esc(c.front)}</div>` + (deck.flipped
+    ? `<div class="back">${esc(c.back)}${c.source ? `<div class="hint">${esc(c.source)}</div>` : ''}</div>`
+    : `<div class="hint">toca para ver · di la respuesta en voz alta primero</div>`);
+  document.getElementById('rates').classList.toggle('hidden', !deck.flipped);
+  document.getElementById('reveal').classList.toggle('hidden', deck.flipped);
+}
+function rate(k){
+  const c = deck.q[deck.i]; if (!c) return;
+  if (!deck.flipped) { deck.flipped = true; paintCard(); return; }
+  const r = S.cards[c.id] || {box:0};
+  let box = r.box || 0;
+  box = k === 1 ? Math.max(0, box-1) : k === 2 ? Math.min(6, box+1) : Math.min(6, box+2);
+  S.cards[c.id] = {box, due: addDays(IVL[box]||0), seen: (r.seen||0)+1};
+  markDay(); save();
+  deck.i++; deck.flipped = false;
+  if (deck.i >= deck.q.length) { deck.q = deck.filter === 'due' ? due() : DATA.cards.slice(); deck.i = 0; }
+  const view = document.getElementById('view');
+  if (view) { view.innerHTML = vCards(); paintCard(); }
+  paintHeaderCount();
+}
+
+let qz = {list: [], i: 0, right: 0, missed: [], mode: 'all'};
+function vQuiz(){
+  if (!qz.list.length) return quizIntro();
+  return `<div class="small muted" style="display:flex;justify-content:space-between;margin-bottom:.6rem">
+      <span>${qz.i+1} / ${qz.list.length}</span><span>${qz.right} correctas</span></div>
+    <div class="bar" style="margin-bottom:1rem"><i style="width:${100*qz.i/qz.list.length}%"></i></div>
+    <div id="qstage"></div>`;
+}
+function quizIntro(){
+  const missed = (S.misses||[]).length;
+  return `<div class="card">
+      <h2 style="font-size:1rem;margin:0 0 .4rem">Prueba</h2>
+      <p class="small muted" style="margin:0 0 .9rem">Sin notas. Si dudas, marca la que te suena —
+      el resultado sirve para ajustar el repaso, no para juzgarte.</p>
+      <div class="grid">
+        <button class="btn primary" data-mode="all">Todas (${DATA.quiz.length})</button>
+        <button class="btn" data-mode="missed" ${missed?'':'disabled style="opacity:.5"'}>Solo las falladas (${missed})</button>
+      </div>
+    </div>`;
+}
+function startQuiz(mode){
+  qz.mode = mode;
+  if (mode === 'missed') {
+    qz.list = DATA.quiz.filter(q => (S.misses||[]).includes(q.id));
+  } else {
+    // ramp: recognition first, production last
+    const mc = shuffleArr(DATA.quiz.filter(q => q.type === 'mcq'));
+    const sa = shuffleArr(DATA.quiz.filter(q => q.type !== 'mcq'));
+    qz.list = mc.concat(sa);
+  }
+  qz.i = 0; qz.right = 0; qz.missed = [];
+  go('quiz');
+  paintQ();
+}
+function shuffleArr(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function paintQ(){
+  const st = document.getElementById('qstage'); if (!st) return;
+  if (qz.i >= qz.list.length) return paintScore();
+  const q = qz.list[qz.i];
+  let h = `<div class="card"><div style="font-size:1.02rem;margin-bottom:.6rem">${esc(q.q)}</div>`;
+  if (q.type === 'mcq'){
+    h += '<div id="opts">' + q.options.map((o,k) =>
+      `<button class="opt" data-k="${k}">${esc(o)}</button>`).join('') + '</div>';
+  } else {
+    h += `<textarea id="ans" placeholder="Escríbelo de memoria."></textarea>
+      <div style="margin-top:.6rem"><button class="btn primary" id="chk">Comprobar</button></div>
+      <div id="fb"></div>`;
+  }
+  h += '<div id="why"></div></div>';
+  st.innerHTML = h;
+  if (q.type === 'mcq'){
+    document.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      const k = +b.dataset.k, ok = k === q.answer;
+      document.querySelectorAll('.opt').forEach(x => {
+        x.disabled = true;
+        if (+x.dataset.k === q.answer) x.classList.add('right');
+      });
+      if (!ok) b.classList.add('wrong');
+      ok ? qz.right++ : qz.missed.push(q);
+      document.getElementById('why').innerHTML = whyHtml(q) + nextBtnHtml();
+      bindNext();
+    }));
+  } else {
+    document.getElementById('chk').addEventListener('click', () => {
+      const given = document.getElementById('ans').value;
+      const ok = (q.accept||[q.answer]).some(a => normTxt(a) === normTxt(given));
+      ok ? qz.right++ : qz.missed.push(q);
+      document.getElementById('fb').innerHTML =
+        `<div class="small" style="font-weight:600;margin-top:.6rem">${ok?'Correcto.':'Casi.'}</div>
+         <div class="why">Respuesta modelo: ${esc(q.answer)}</div>`;
+      document.getElementById('why').innerHTML = whyHtml(q) + nextBtnHtml();
+      bindNext();
+    });
+  }
+}
+function whyHtml(q){
+  return (q.why ? `<div class="why">${esc(q.why)}</div>` : '') +
+    (q.source ? `<div class="small muted" style="margin-top:.35rem">${esc(q.source)}</div>` : '');
+}
+function nextBtnHtml(){
+  return `<div style="margin-top:.9rem"><button class="btn primary" id="nx">${
+    qz.i + 1 >= qz.list.length ? 'Ver resultado' : 'Siguiente'}</button></div>`;
+}
+function bindNext(){
+  document.getElementById('nx').onclick = () => { qz.i++; paintQ(); paintHeaderCount(); };
+}
+function paintScore(){
+  const pct = Math.round(100*qz.right/qz.list.length);
+  S.quiz.push({date: today(), right: qz.right, total: qz.list.length});
+  S.misses = qz.missed.map(q => q.id);
+  markDay(); save();
+  const msg = pct >= 90 ? 'Sólido. Vuelve en 3 días, no mañana.'
+    : pct >= 60 ? 'Los huecos son concretos: repasa solo los fallos y repite.'
+    : 'Demasiado de golpe. Vuelve a la lección y repite solo los fallos.';
+  let h = `<div class="card"><h2 style="font-size:1.2rem;margin:0">${qz.right} / ${qz.list.length} · ${pct}%</h2>
+    <p class="small muted">${msg}</p>`;
+  if (qz.missed.length){
+    h += '<h3 style="font-size:.85rem;margin:1rem 0 .3rem">Falladas</h3><ul class="small" style="padding-left:1rem">'
+      + qz.missed.map(q => `<li style="margin:.4rem 0">${esc(q.q)}<div class="why">${esc(q.answer)}</div></li>`).join('')
+      + '</ul><div style="margin-top:.9rem"><button class="btn primary" id="again">Repetir las falladas</button></div>';
+  }
+  h += `<div style="margin-top:.8rem"><button class="btn ghost" id="restart">hacer otra pasada</button></div></div>`;
+  document.getElementById('qstage').innerHTML = h;
+  document.querySelector('#qstage .bar');
+  const bar = document.querySelector('main .bar > i'); if (bar) bar.style.width = '100%';
+  if (qz.missed.length) document.getElementById('again').onclick = () => startQuiz('missed');
+  document.getElementById('restart').onclick = () => startQuiz('all');
+  refreshHeader();
+}
+
+function vLessons(){
+  return `<div class="card"><h2 style="font-size:1rem;margin:0 0 .2rem">Curso</h2>
+    <p class="small muted" style="margin:.2rem 0 0">Una lección = una cosa que puedes hacer.
+    Todas están abiertas: si algo no se entiende, pregunta en el chat.</p></div>
+    <ol class="lessons">${DATA.lessons.map(l => `
+      <li><a href="${l.file || '#'}"><span>${esc(l.title)}</span><span class="n">${esc(l.deck)}</span></a></li>`).join('')}
+    </ol>`;
+}
+
+function vMore(){
+  const boxCounts = [0,0,0,0,0,0,0];
+  Object.values(S.cards).forEach(r => boxCounts[Math.min(6, r.box||0)]++);
+  const max = Math.max(1, ...boxCounts);
+  const hist = boxCounts.map((n,i) => `<div style="display:flex;align-items:center;gap:.5rem;margin:.3rem 0">
+      <span class="small muted" style="width:4.2rem">caja ${i}</span>
+      <div class="bar" style="flex:1"><i style="width:${100*n/max}%"></i></div>
+      <span class="small muted" style="width:1.6rem;text-align:right">${n}</span></div>`).join('');
+  const hist2 = (S.quiz||[]).slice(-8).reverse().map(q =>
+    `<tr><td>${q.date}</td><td>${q.right}/${q.total}</td><td>${Math.round(100*q.right/q.total)}%</td></tr>`).join('');
+  return `<div class="card"><h2 style="font-size:1rem;margin:0 0 .6rem">Progreso</h2>${hist}
+    <p class="small muted" style="margin:.7rem 0 0">Caja 0 = nueva o fallada. Caja 3+ = la has acertado
+    tras varios días sin verla: eso es memoria, no reconocimiento.</p></div>
+    <div class="card" style="margin-top:.8rem"><h2 style="font-size:1rem;margin:0 0 .5rem">Pruebas</h2>
+      ${hist2 ? `<table><tr><th>fecha</th><th>resultado</th><th></th></tr>${hist2}</table>` : '<p class="small muted">Todavía ninguna.</p>'}
+    </div>
+    <div class="card" style="margin-top:.8rem"><h2 style="font-size:1rem;margin:0 0 .5rem">Papel y respaldo</h2>
+      <div class="grid">
+        <a class="btn" href="worksheet.html">Hoja para imprimir (con soluciones)</a>
+        <a class="btn" href="cheatsheet.html">Chuleta para imprimir</a>
+        <a class="btn" href="schedule.md">Calendario de repasos</a>
+      </div>
+      <div style="display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap">
+        <button class="btn" id="exp">Exportar progreso</button>
+        <button class="btn" id="imp">Importar</button>
+        <button class="btn ghost" id="wipe">borrar todo</button>
+      </div>
+      <p class="small muted" style="margin:.7rem 0 0">El progreso vive en este navegador. Para pasar
+      del móvil al portátil, exporta aquí y pega el texto en el otro dispositivo.</p>
+      <textarea id="iobox" class="hidden" style="margin-top:.6rem"></textarea>
+    </div>`;
+}
+
+/* ---------------- shell ---------------- */
+let tab = 'today';
+function paintHeaderCount(){
+  const s = document.getElementById('streak');
+  if (s) s.textContent = `${dueCount()} pendientes · ${streak()}🔥`;
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+}
+function refreshHeader(){ paintHeaderCount(); }
+function go(t){
+  tab = t; paintHeaderCount();
+  const v = document.getElementById('view');
+  v.innerHTML = t === 'today' ? vToday() : t === 'cards' ? vCards() : t === 'quiz'
+    ? vQuiz() : t === 'lessons' ? vLessons() : vMore();
+  if (t === 'cards') paintCard();
+  if (t === 'quiz' && qz.list.length) paintQ();
+  if (t === 'more') bindMore();
+  window.scrollTo(0,0);
+}
+function bindMore(){
+  const exp = document.getElementById('exp'), imp = document.getElementById('imp');
+  const box = document.getElementById('iobox');
+  exp.onclick = () => {
+    box.classList.remove('hidden');
+    box.value = JSON.stringify(S);
+    box.select(); document.execCommand && document.execCommand('copy');
+  };
+  imp.onclick = () => {
+    if (box.classList.contains('hidden')) { box.classList.remove('hidden'); box.value=''; box.placeholder='pega aquí el progreso exportado'; return; }
+    try { S = Object.assign(blank(), JSON.parse(box.value)); save(); go('more'); }
+    catch(e){ alert('No es JSON válido.'); }
+  };
+  document.getElementById('wipe').onclick = () => {
+    if (confirm('¿Borrar todo el progreso de este navegador?')){ S = blank(); save(); go('today'); }
+  };
+}
+
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  const t = b.dataset.tab;
+  if (t === 'cards') { deck = {q: deck.filter === 'due' ? due() : DATA.cards.slice(), i: 0, flipped: false, filter: deck.filter}; }
+  if (t === 'quiz') { qz.list = []; qz.i = 0; qz.right = 0; }
+  go(t);
+}));
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-mode]'); if (t) { startQuiz(t.dataset.mode); return; }
+  const r = e.target.closest('[data-r]'); if (r) { rate(+r.dataset.r); return; }
+  const f = e.target.closest('#face'); if (f) { deck.flipped = !deck.flipped; paintCard(); return; }
+  const rv = e.target.closest('#reveal'); if (rv) { deck.flipped = true; paintCard(); return; }
+  const flt = e.target.closest('#flt');
+  if (flt) { deck.filter = deck.filter === 'due' ? 'all' : 'due';
+    deck.q = deck.filter === 'due' ? due() : DATA.cards.slice(); deck.i = 0; deck.flipped = false;
+    go('cards'); return; }
+  const rst = e.target.closest('#rst');
+  if (rst && confirm('¿Reiniciar el progreso de las tarjetas?')) { S.cards = {}; save(); go('cards'); }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (tab !== 'cards') return;
+  if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); deck.flipped = !deck.flipped; paintCard(); }
+  else if (e.key === '1') rate(1);
+  else if (e.key === '2') rate(2);
+  else if (e.key === '3') rate(3);
+});
+
+go('today');
+</script>
+</body>
+</html>
