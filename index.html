@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -90,11 +90,11 @@ td,th{padding:.4rem .3rem;border-bottom:1px solid var(--line);text-align:left}
 </div>
 
 <nav>
-  <button data-tab="today" class="active"><span>◎</span>Hoy</button>
-  <button data-tab="cards"><span>▤</span>Tarjetas</button>
-  <button data-tab="quiz"><span>✓</span>Prueba</button>
-  <button data-tab="lessons"><span>≡</span>Lecciones</button>
-  <button data-tab="more"><span>⋯</span>Más</button>
+  <button data-tab="today" class="active"><span>◎</span>Today</button>
+  <button data-tab="cards"><span>▤</span>Cards</button>
+  <button data-tab="quiz"><span>✓</span>Quiz</button>
+  <button data-tab="lessons"><span>≡</span>Lessons</button>
+  <button data-tab="more"><span>⋯</span>More</button>
 </nav>
 
 <main id="view"></main>
@@ -142,30 +142,30 @@ function vToday(){
   const strong = boxCounts.slice(3).reduce((a,b)=>a+b,0);
   let h = `
   <div class="kpi">
-    <div><b>${d}</b><span>tarjetas hoy</span></div>
-    <div><b>${strong}</b><span>consolidadas</span></div>
-    <div><b>${streak()}</b><span>días seguidos</span></div>
+    <div><b>${d}</b><span>cards today</span></div>
+    <div><b>${strong}</b><span>consolidated</span></div>
+    <div><b>${streak()}</b><span>day streak</span></div>
   </div>
   <div class="card">
-    <h2 style="font-size:1rem;margin:0 0 .5rem">El plan de hoy — 10 minutos</h2>
+    <h2 style="font-size:1rem;margin:0 0 .5rem">Today's plan — 10 minutes</h2>
     <ol class="small" style="margin:.2rem 0 0 .2rem;padding-left:1.1rem;color:var(--muted)">
-      <li>Tarjetas: solo las que tocan (${d})</li>
-      <li>Prueba: una pasada, sin notas</li>
-      <li>Una lección nueva solo si la prueba fue ≥ 80%</li>
+      <li>Cards: only the ones due (${d})</li>
+      <li>Quiz: one pass, no notes</li>
+      <li>A new lesson only if the quiz was ≥ 80%</li>
     </ol>
     <div style="display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap">
-      <button class="btn primary" onclick="go('cards')">${d ? 'Empezar tarjetas' : 'Todo al día'}</button>
-      <button class="btn" onclick="go('quiz')">Prueba</button>
+      <button class="btn primary" onclick="go('cards')">${d ? 'Start cards' : 'All caught up'}</button>
+      <button class="btn" onclick="go('quiz')">Quiz</button>
     </div>
-    ${lastQuiz ? `<p class="small muted" style="margin:.8rem 0 0">Última prueba: ${lastQuiz.right}/${lastQuiz.total} · ${lastQuiz.date}</p>` : ''}
-    ${nr ? `<p class="small muted" style="margin:.3rem 0 0">Próxima revisión programada: ${nr}</p>` : ''}
+    ${lastQuiz ? `<p class="small muted" style="margin:.8rem 0 0">Last quiz: ${lastQuiz.right}/${lastQuiz.total} · ${lastQuiz.date}</p>` : ''}
+    ${nr ? `<p class="small muted" style="margin:.3rem 0 0">Next scheduled review: ${nr}</p>` : ''}
   </div>
   <div class="card" style="margin-top:.8rem">
     <div class="small muted" style="display:flex;justify-content:space-between">
-      <span>Repaso espaciado — todas las tarjetas</span><span>${seen}/${total} vistas</span></div>
+      <span>Spaced repetition — all cards</span><span>${seen}/${total} seen</span></div>
     <div class="bar" style="margin-top:.5rem"><i style="width:${total?100*seen/total:0}%"></i></div>
-    <p class="small muted" style="margin:.7rem 0 0">La barra cuenta tarjetas <em>vistas</em>, no dominadas.
-    «Consolidadas» = caja 3 o superior: las has acertado tres veces espaciadas.</p>
+    <p class="small muted" style="margin:.7rem 0 0">The bar counts cards <em>seen</em>, not mastered.
+    “Consolidated” = box 3 or above: you have got it right three times, spaced out.</p>
   </div>`;
   return h;
 }
@@ -176,19 +176,19 @@ function vCards(){
   const total = DATA.cards.length;
   const d = dueCount();
   let h = `<div class="small muted" style="display:flex;justify-content:space-between;margin-bottom:.5rem">
-    <span>${deck.filter === 'due' ? d + ' pendientes' : total + ' en total'}</span>
-    <span>${streak()} ${streak() === 1 ? 'día' : 'días'} seguidos</span></div>
+    <span>${deck.filter === 'due' ? d + ' due' : total + ' in total'}</span>
+    <span>${streak()}-day streak</span></div>
     <div class="bar" style="margin-bottom:.8rem"><i style="width:${total ? 100*(total-d)/total : 0}%"></i></div>
     <div class="cardface" id="face"></div>
     <div class="rates hidden" id="rates">
-      <button class="btn" data-r="1">Otra vez</button>
-      <button class="btn primary" data-r="2">Bien</button>
-      <button class="btn" data-r="3">Fácil</button>
+      <button class="btn" data-r="1">Again</button>
+      <button class="btn primary" data-r="2">Good</button>
+      <button class="btn" data-r="3">Easy</button>
     </div>
     <div style="display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap">
-      <button class="btn" id="reveal">Ver respuesta</button>
-      <button class="btn ghost" id="flt">${deck.filter === 'due' ? 'ver todas' : 'solo pendientes'}</button>
-      <button class="btn ghost" id="rst">reiniciar</button>
+      <button class="btn" id="reveal">Show answer</button>
+      <button class="btn ghost" id="flt">${deck.filter === 'due' ? 'show all' : 'only due'}</button>
+      <button class="btn ghost" id="rst">reset</button>
     </div>`;
   return h;
 }
@@ -196,15 +196,15 @@ function paintCard(){
   const f = document.getElementById('face'); if (!f) return;
   const c = deck.q[deck.i];
   if (!c) {
-    f.innerHTML = `<div class="front">Nada pendiente hoy.</div>
-      <div class="hint">Vuelve mañana — el hueco es el método, no un fallo.</div>`;
+    f.innerHTML = `<div class="front">Nothing due today.</div>
+      <div class="hint">Come back tomorrow — the gap is the method, not a failure.</div>`;
     document.getElementById('rates').classList.add('hidden');
     document.getElementById('reveal').classList.add('hidden');
     return;
   }
   f.innerHTML = `<div class="front">${esc(c.front)}</div>` + (deck.flipped
     ? `<div class="back">${esc(c.back)}${c.source ? `<div class="hint">${esc(c.source)}</div>` : ''}</div>`
-    : `<div class="hint">toca para ver · di la respuesta en voz alta primero</div>`);
+    : `<div class="hint">tap to reveal · say the answer out loud first</div>`);
   document.getElementById('rates').classList.toggle('hidden', !deck.flipped);
   document.getElementById('reveal').classList.toggle('hidden', deck.flipped);
 }
@@ -227,19 +227,19 @@ let qz = {list: [], i: 0, right: 0, missed: [], mode: 'all'};
 function vQuiz(){
   if (!qz.list.length) return quizIntro();
   return `<div class="small muted" style="display:flex;justify-content:space-between;margin-bottom:.6rem">
-      <span>${qz.i+1} / ${qz.list.length}</span><span>${qz.right} correctas</span></div>
+      <span>${qz.i+1} / ${qz.list.length}</span><span>${qz.right} correct</span></div>
     <div class="bar" style="margin-bottom:1rem"><i style="width:${100*qz.i/qz.list.length}%"></i></div>
     <div id="qstage"></div>`;
 }
 function quizIntro(){
   const missed = (S.misses||[]).length;
   return `<div class="card">
-      <h2 style="font-size:1rem;margin:0 0 .4rem">Prueba</h2>
-      <p class="small muted" style="margin:0 0 .9rem">Sin notas. Si dudas, marca la que te suena —
-      el resultado sirve para ajustar el repaso, no para juzgarte.</p>
+      <h2 style="font-size:1rem;margin:0 0 .4rem">Quiz</h2>
+      <p class="small muted" style="margin:0 0 .9rem">No notes. If you hesitate, pick what sounds right —
+      the result is there to tune your review, not to judge you.</p>
       <div class="grid">
-        <button class="btn primary" data-mode="all">Todas (${DATA.quiz.length})</button>
-        <button class="btn" data-mode="missed" ${missed?'':'disabled style="opacity:.5"'}>Solo las falladas (${missed})</button>
+        <button class="btn primary" data-mode="all">All (${DATA.quiz.length})</button>
+        <button class="btn" data-mode="missed" ${missed?'':'disabled style="opacity:.5"'}>Only the missed ones (${missed})</button>
       </div>
     </div>`;
 }
@@ -267,8 +267,8 @@ function paintQ(){
     h += '<div id="opts">' + q.options.map((o,k) =>
       `<button class="opt" data-k="${k}">${esc(o)}</button>`).join('') + '</div>';
   } else {
-    h += `<textarea id="ans" placeholder="Escríbelo de memoria."></textarea>
-      <div style="margin-top:.6rem"><button class="btn primary" id="chk">Comprobar</button></div>
+    h += `<textarea id="ans" placeholder="Write it from memory."></textarea>
+      <div style="margin-top:.6rem"><button class="btn primary" id="chk">Check</button></div>
       <div id="fb"></div>`;
   }
   h += '<div id="why"></div></div>';
@@ -291,8 +291,8 @@ function paintQ(){
       const ok = (q.accept||[q.answer]).some(a => normTxt(a) === normTxt(given));
       ok ? qz.right++ : qz.missed.push(q);
       document.getElementById('fb').innerHTML =
-        `<div class="small" style="font-weight:600;margin-top:.6rem">${ok?'Correcto.':'Casi.'}</div>
-         <div class="why">Respuesta modelo: ${esc(q.answer)}</div>`;
+        `<div class="small" style="font-weight:600;margin-top:.6rem">${ok?'Correct.':'Almost.'}</div>
+         <div class="why">Model answer: ${esc(q.answer)}</div>`;
       document.getElementById('why').innerHTML = whyHtml(q) + nextBtnHtml();
       bindNext();
     });
@@ -304,7 +304,7 @@ function whyHtml(q){
 }
 function nextBtnHtml(){
   return `<div style="margin-top:.9rem"><button class="btn primary" id="nx">${
-    qz.i + 1 >= qz.list.length ? 'Ver resultado' : 'Siguiente'}</button></div>`;
+    qz.i + 1 >= qz.list.length ? 'See result' : 'Next'}</button></div>`;
 }
 function bindNext(){
   document.getElementById('nx').onclick = () => { qz.i++; paintQ(); paintHeaderCount(); };
@@ -314,17 +314,17 @@ function paintScore(){
   S.quiz.push({date: today(), right: qz.right, total: qz.list.length});
   S.misses = qz.missed.map(q => q.id);
   markDay(); save();
-  const msg = pct >= 90 ? 'Sólido. Vuelve en 3 días, no mañana.'
-    : pct >= 60 ? 'Los huecos son concretos: repasa solo los fallos y repite.'
-    : 'Demasiado de golpe. Vuelve a la lección y repite solo los fallos.';
+  const msg = pct >= 90 ? 'Solid. Come back in 3 days, not tomorrow.'
+    : pct >= 60 ? 'The gaps are specific: review only the misses and repeat.'
+    : 'Too much at once. Go back to the lesson and repeat only the misses.';
   let h = `<div class="card"><h2 style="font-size:1.2rem;margin:0">${qz.right} / ${qz.list.length} · ${pct}%</h2>
     <p class="small muted">${msg}</p>`;
   if (qz.missed.length){
-    h += '<h3 style="font-size:.85rem;margin:1rem 0 .3rem">Falladas</h3><ul class="small" style="padding-left:1rem">'
+    h += '<h3 style="font-size:.85rem;margin:1rem 0 .3rem">Missed</h3><ul class="small" style="padding-left:1rem">'
       + qz.missed.map(q => `<li style="margin:.4rem 0">${esc(q.q)}<div class="why">${esc(q.answer)}</div></li>`).join('')
-      + '</ul><div style="margin-top:.9rem"><button class="btn primary" id="again">Repetir las falladas</button></div>';
+      + '</ul><div style="margin-top:.9rem"><button class="btn primary" id="again">Repeat the missed ones</button></div>';
   }
-  h += `<div style="margin-top:.8rem"><button class="btn ghost" id="restart">hacer otra pasada</button></div></div>`;
+  h += `<div style="margin-top:.8rem"><button class="btn ghost" id="restart">do another pass</button></div></div>`;
   document.getElementById('qstage').innerHTML = h;
   document.querySelector('#qstage .bar');
   const bar = document.querySelector('main .bar > i'); if (bar) bar.style.width = '100%';
@@ -334,9 +334,9 @@ function paintScore(){
 }
 
 function vLessons(){
-  return `<div class="card"><h2 style="font-size:1rem;margin:0 0 .2rem">Curso</h2>
-    <p class="small muted" style="margin:.2rem 0 0">Una lección = una cosa que puedes hacer.
-    Todas están abiertas: si algo no se entiende, pregunta en el chat.</p></div>
+  return `<div class="card"><h2 style="font-size:1rem;margin:0 0 .2rem">Course</h2>
+    <p class="small muted" style="margin:.2rem 0 0">One lesson = one thing you can do.
+    All of them are open: if something does not make sense, ask in the chat.</p></div>
     <ol class="lessons">${DATA.lessons.map(l => `
       <li><a href="${l.file || '#'}"><span>${esc(l.title)}</span><span class="n">${esc(l.deck)}</span></a></li>`).join('')}
     </ol>`;
@@ -347,30 +347,30 @@ function vMore(){
   Object.values(S.cards).forEach(r => boxCounts[Math.min(6, r.box||0)]++);
   const max = Math.max(1, ...boxCounts);
   const hist = boxCounts.map((n,i) => `<div style="display:flex;align-items:center;gap:.5rem;margin:.3rem 0">
-      <span class="small muted" style="width:4.2rem">caja ${i}</span>
+      <span class="small muted" style="width:4.2rem">box ${i}</span>
       <div class="bar" style="flex:1"><i style="width:${100*n/max}%"></i></div>
       <span class="small muted" style="width:1.6rem;text-align:right">${n}</span></div>`).join('');
   const hist2 = (S.quiz||[]).slice(-8).reverse().map(q =>
     `<tr><td>${q.date}</td><td>${q.right}/${q.total}</td><td>${Math.round(100*q.right/q.total)}%</td></tr>`).join('');
-  return `<div class="card"><h2 style="font-size:1rem;margin:0 0 .6rem">Progreso</h2>${hist}
-    <p class="small muted" style="margin:.7rem 0 0">Caja 0 = nueva o fallada. Caja 3+ = la has acertado
-    tras varios días sin verla: eso es memoria, no reconocimiento.</p></div>
-    <div class="card" style="margin-top:.8rem"><h2 style="font-size:1rem;margin:0 0 .5rem">Pruebas</h2>
-      ${hist2 ? `<table><tr><th>fecha</th><th>resultado</th><th></th></tr>${hist2}</table>` : '<p class="small muted">Todavía ninguna.</p>'}
+  return `<div class="card"><h2 style="font-size:1rem;margin:0 0 .6rem">Progress</h2>${hist}
+    <p class="small muted" style="margin:.7rem 0 0">Box 0 = new or missed. Box 3+ = you got it right
+    after several days without seeing it: that is memory, not recognition.</p></div>
+    <div class="card" style="margin-top:.8rem"><h2 style="font-size:1rem;margin:0 0 .5rem">Quizzes</h2>
+      ${hist2 ? `<table><tr><th>date</th><th>result</th><th></th></tr>${hist2}</table>` : '<p class="small muted">None yet.</p>'}
     </div>
-    <div class="card" style="margin-top:.8rem"><h2 style="font-size:1rem;margin:0 0 .5rem">Papel y respaldo</h2>
+    <div class="card" style="margin-top:.8rem"><h2 style="font-size:1rem;margin:0 0 .5rem">Paper and backup</h2>
       <div class="grid">
-        <a class="btn" href="worksheet.html">Hoja para imprimir (con soluciones)</a>
-        <a class="btn" href="cheatsheet.html">Chuleta para imprimir</a>
-        <a class="btn" href="schedule.md">Calendario de repasos</a>
+        <a class="btn" href="worksheet.html">Printable worksheet (with answers)</a>
+        <a class="btn" href="cheatsheet.html">Printable cheat sheet</a>
+        <a class="btn" href="schedule.md">Review schedule</a>
       </div>
       <div style="display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap">
-        <button class="btn" id="exp">Exportar progreso</button>
-        <button class="btn" id="imp">Importar</button>
-        <button class="btn ghost" id="wipe">borrar todo</button>
+        <button class="btn" id="exp">Export progress</button>
+        <button class="btn" id="imp">Import</button>
+        <button class="btn ghost" id="wipe">delete everything</button>
       </div>
-      <p class="small muted" style="margin:.7rem 0 0">El progreso vive en este navegador. Para pasar
-      del móvil al portátil, exporta aquí y pega el texto en el otro dispositivo.</p>
+      <p class="small muted" style="margin:.7rem 0 0">Your progress lives in this browser. To move it
+      from phone to laptop, export here and paste the text on the other device.</p>
       <textarea id="iobox" class="hidden" style="margin-top:.6rem"></textarea>
     </div>`;
 }
@@ -379,7 +379,7 @@ function vMore(){
 let tab = 'today';
 function paintHeaderCount(){
   const s = document.getElementById('streak');
-  if (s) s.textContent = `${dueCount()} pendientes · ${streak()}🔥`;
+  if (s) s.textContent = `${dueCount()} due · ${streak()}🔥`;
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
 }
 function refreshHeader(){ paintHeaderCount(); }
@@ -402,12 +402,12 @@ function bindMore(){
     box.select(); document.execCommand && document.execCommand('copy');
   };
   imp.onclick = () => {
-    if (box.classList.contains('hidden')) { box.classList.remove('hidden'); box.value=''; box.placeholder='pega aquí el progreso exportado'; return; }
+    if (box.classList.contains('hidden')) { box.classList.remove('hidden'); box.value=''; box.placeholder='paste the exported progress here'; return; }
     try { S = Object.assign(blank(), JSON.parse(box.value)); save(); go('more'); }
-    catch(e){ alert('No es JSON válido.'); }
+    catch(e){ alert('That is not valid JSON.'); }
   };
   document.getElementById('wipe').onclick = () => {
-    if (confirm('¿Borrar todo el progreso de este navegador?')){ S = blank(); save(); go('today'); }
+    if (confirm('Delete all progress in this browser?')){ S = blank(); save(); go('today'); }
   };
 }
 
@@ -428,7 +428,7 @@ document.addEventListener('click', (e) => {
     deck.q = deck.filter === 'due' ? due() : DATA.cards.slice(); deck.i = 0; deck.flipped = false;
     go('cards'); return; }
   const rst = e.target.closest('#rst');
-  if (rst && confirm('¿Reiniciar el progreso de las tarjetas?')) { S.cards = {}; save(); go('cards'); }
+  if (rst && confirm('Reset card progress?')) { S.cards = {}; save(); go('cards'); }
 });
 
 document.addEventListener('keydown', (e) => {
@@ -439,7 +439,9 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === '3') rate(3);
 });
 
-go('today');
+const startTab = (location.hash || '').replace('#','');
+go(['today','cards','quiz','lessons','more'].includes(startTab) ? startTab : 'today');
+if (startTab === 'cards') { deck = {q: due(), i: 0, flipped: false, filter: 'due'}; go('cards'); }
 </script>
 </body>
 </html>
